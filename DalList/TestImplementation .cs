@@ -138,6 +138,23 @@ internal class TestImplementation : ITest
 
     public Test? Read(Func<Test, bool> filter)
     {
-        throw new NotImplementedException();
+        Tools.LogManager.Log(
+            MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
+            MethodBase.GetCurrentMethod()?.Name ?? "Read",
+            "Start"
+        );
+
+        if (filter == null)
+            throw new ArgumentNullException(nameof(filter));
+
+        var result = DataSource.tests.FirstOrDefault(qe => qe != null && filter(qe));
+
+        Tools.LogManager.Log(
+            MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
+            MethodBase.GetCurrentMethod()?.Name ?? "Read",
+            "End"
+        );
+
+        return result;
     }
 }
