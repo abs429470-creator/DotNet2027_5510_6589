@@ -9,6 +9,18 @@
 	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
 	  <UseCommonOutputDirectory>true</UseCommonOutputDirectory>
+	  <RootNamespace />
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlTest\BlTest.csproj" />
+    <ProjectReference Include="..\DalFacade\DalFacade.csproj" />
+    <ProjectReference Include="..\DalList\DalList.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="BlApi\" />
+    <Folder Include="BlImplementation\" />
+  </ItemGroup>
 
 </Project>
