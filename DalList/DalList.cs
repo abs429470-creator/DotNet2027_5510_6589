@@ -5,8 +5,8 @@ using DalApi;
 namespace Dal;
 internal sealed class  DalList : IDal
 {
-    private DalList instance=new DalList();
-    public DalList Instance  { get{ return this.instance; } }
+    private static readonly DalList instance=new DalList();
+    public static DalList Instance  { get{ return instance; } }
     private DalList()
     {
 
