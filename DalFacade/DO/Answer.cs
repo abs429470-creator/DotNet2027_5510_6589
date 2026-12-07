@@ -14,6 +14,5 @@ public record Answer
     
 )
     {
-
     public Answer() : this(0, 0, null) { }
 }
