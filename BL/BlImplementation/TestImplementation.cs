@@ -8,5 +8,5 @@ namespace BlImplementation;
 
 internal class TestImplementation
 {
-    private Dal.IDal _dal = Dal.Factory.Get;
+    private DalApi.IDal _dal = DalApi.Factory.Get;
 }

@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace BlImplementation;
 
-internal class QuestionIm_lementation : IQuestion
+internal class QuestionImplementation : IQuestion
 {
-    private Dal.IDal _dal = Dal.Factory.Get;
+    private DalApi.IDal _dal = DalApi.Factory.Get;
 
     public int Create(Question item)
     {
