@@ -13,4 +13,7 @@ public class Question
    public string? content { get; set; }
    public int isCorect {  get; set; }
     public List<Answer>? answers { get; set; }
+
+    public override string ToString() => this.ToStringProperty() ?? "null";
+
 }

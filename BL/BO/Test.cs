@@ -12,4 +12,5 @@ public class Test
     public testType testType{ get; set; }
     public DateTime dateOfTest { get; set; }
     public int count { get; set; }
+    public override string ToString() => this.ToStringProperty() ?? "null";
 }

@@ -9,5 +9,8 @@ namespace BO;
 public class QuestionExaminee
 {
     public int questionId {  get; set; }
-    public int answerId { get; set; }
+    public int examineeAnswerId { get; set; }
+
+    public override string ToString() => this.ToStringProperty() ?? "null";
+
 }

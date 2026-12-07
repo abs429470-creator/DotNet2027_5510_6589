@@ -13,4 +13,6 @@ public class Student
    public int testId { get; set; }
    public int mark { get; set; }
    public List<QuestionExaminee>? questionExaminees{ get; set; }
+    public override string ToString() => this.ToStringProperty() ?? "null";
+
 }

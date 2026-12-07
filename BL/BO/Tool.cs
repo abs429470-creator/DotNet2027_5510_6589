@@ -1,10 +1,12 @@
-﻿using System.Collections;
+﻿using DalApi;
+using System.Collections;
 using System.Reflection;
 using System.Text;
 
 namespace BO;
 internal static class Tool
 {
+    // function to print any object properties and values recursively
     public static string? ToStringProperty<T>(this T obj)
     {
         if (obj is null) return "null";
@@ -22,76 +24,95 @@ internal static class Tool
             .Where(p => p.CanRead && p.GetIndexParameters().Length == 0)
             .Select(p =>
             {
-                try { return $"{p.Name: {p.GetValue(obj).ToStringProperty()}"; }
+                try { return $"p.Name: {p.GetValue(obj).ToStringProperty()}"; }
                 catch { return "null"; }
             })
             .Where(pair => pair != null)) + " }";
     }
-
-    public static BO.Answer ConverBlToDal(this DO.Answer ans)
+    // Convert DO to BO
+    public static BO.Answer ToBO(this DO.Answer doAnswer) => new()
     {
-        if (ans is null) return null!;
-        BO.Answer boAnswer = new BO.Answer();
-        boAnswer.answerId = ans.answerId;
-        boAnswer.questionId = ans.questionId;
-        return boAnswer;
-    }
+        answerId = doAnswer.answerId,
+        questionId = doAnswer.questionId,
+        content = doAnswer.content,
+        correctAnswer = false // נקבע ב-QuestionImplementation לפי CorrectAnswerId
+    };
 
-    public static DO.Answer ConverDalToBl(this BO.Answer ans)
+    public static BO.Question ToBO(this DO.Question doQuestion, IEnumerable<DO.Answer> doAnswers) => new()
     {
-        if (ans is null) return null!;
-        DO.Answer doAnswer = new DO.Answer { 
-            answerId = ans.answerId,
-            questionId = ans.questionId,
-            content = ans.content
-        };
-        return doAnswer;
-    }
-
-    //public static BO.QuestionExaminee ConverBlToDal(this DO.QuestionExaminee ques)
-    //{
-    //    if (ques is null) return null!;
-    //    BO.QuestionExaminee boQuestion = new BO.QuestionExaminee();
-    //    boQuestion.questionId = ques.questionId;
-    //    boQuestion.answerId = ques.answerId;
-    //    boQuestion.content = ques.content;
-    //    boQuestion.isCorect = ques.isCorect;
-    //    return boQuestion;
-    //}
-
-    //public static DO.QuestionExaminee ConverDalToBl(this BO.QuestionExaminee ques)
-    //{
-    //    if (ques is null) return null!;
-    //    DO.QuestionExaminee doQuestion = new DO.QuestionExaminee
-    //    {
-    //        questionId = ques.questionId,
-    //        answerId = ques.answerId,
-    //        content = ques.content,
-    //        isCorect = ques.isCorect
-    //    };
-    //    return doQuestion;
-    //}
-
-    public static BO.Question ConverBlToDal(this DO.Question ques)
-    {
-        if (ques is null) return null!;
-        BO.Question boQuestion = new BO.Question();
-        boQuestion.questionId = ques.questionId;
-        boQuestion.content = ques.content;
-        boQuestion.testId = ques.testId;
-        return boQuestion;
-    }
-
-    public static DO.Question ConverDalToBl(this BO.Question ques)
-    {
-        if (ques is null) return null!;
-        DO.Question doQuestion = new DO.Question
+        questionId = doQuestion.questionId,
+        questionType = (BO.questionType)doQuestion.questionType,
+        content = doQuestion.content,
+        isCorect = doQuestion.isCorect,
+        answers = doAnswers.Where(a => a.questionId == doQuestion.questionId).Select(a => 
         {
-            questionId = ques.questionId,
-            questionType = (DO.questionType)ques.questionType,
-            content = ques.content,
-           isCorect= ques.isCorect,
-        };
-        return doQuestion;
-    }
+            var boAnswer = a.ToBO();
+            boAnswer.correctAnswer = a.questionId == doQuestion.isCorect;
+            return boAnswer;
+        }).ToList()
+    };
+
+    public static BO.QuestionExaminee ToBO(this DO.QuestionExaminee doQuestionExaminee) => new()
+    {
+        questionId = doQuestionExaminee.questionId,
+        examineeAnswerId = doQuestionExaminee.examineeAnswerId
+    };
+
+    public static BO.Test ToBO (this DO.Test doTest)=> new()
+    {
+        testId = doTest.testId,
+        testType = (BO.testType)doTest.testType,
+        dateOfTest = doTest.dateOfTest,
+        count = doTest.count
+    };
+
+    public static BO.Student ToBO(this DO.Students doStudent) => new()
+    {
+        studentId = doStudent.studentId,
+        studentName = doStudent.studentName,
+        testId = doStudent.testId,
+        mark = doStudent.mark
+        // אין QuestionForStudents ב-DO – הוא נבנה רק בזמן בחינה
+    };
+
+    // Convert BO to DO
+    public static DO.Answer ToDO(this BO.Answer boAnswer) => new()
+    {
+        answerId = boAnswer.answerId,
+        questionId = boAnswer.questionId,
+        content = boAnswer.content
+    };
+
+    public static DO.Question ToDO(this BO.Question boQuestion) => new()
+    {
+        questionId = boQuestion.questionId,
+        questionType = (DO.questionType)boQuestion.questionType,
+        content = boQuestion.content,
+        isCorect = boQuestion.isCorect
+    };
+
+    public static DO.QuestionExaminee ToDO(this BO.QuestionExaminee boQuestionExaminee,int studentId,int testId) => new()
+    {
+         studentId=studentId,
+         testId=testId,
+        questionId = boQuestionExaminee.questionId,
+        examineeAnswerId = boQuestionExaminee.examineeAnswerId
+         
+    };
+
+    public static DO.Test ToDO(this BO.Test boTest) => new()
+    {
+        testId = boTest.testId,
+        testType = (DO.testType)boTest.testType,
+        dateOfTest = boTest.dateOfTest,
+        count = boTest.count
+    };
+
+    public static DO.Students ToDO(this BO.Student boStudent) => new()
+    {
+        studentId = boStudent.studentId,
+        studentName = boStudent.studentName,
+        testId = boStudent.testId,
+        mark = boStudent.mark
+    };
 }

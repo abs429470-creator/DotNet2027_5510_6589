@@ -16,5 +16,5 @@ public record Students
 )
 {
 
-    public Students() : this(0, null, 0, 0) { }
+    public Students() : this(0,0, null, 0, 0) { }
 }
