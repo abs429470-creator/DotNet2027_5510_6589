@@ -8,6 +8,6 @@ namespace BlImplementation;
 
 internal class StudentImplementation
 {
-     private DalApi.IDal _dal = DalApi.Factory.Get;
+     private Dal.IDal _dal = Dal.Factory.Get;
 
 }

@@ -1,4 +1,4 @@
-﻿using DalApi;
+﻿using Dal;
 using System.Collections;
 using System.Reflection;
 using System.Text;
@@ -115,4 +115,7 @@ internal static class Tool
         testId = boStudent.testId,
         mark = boStudent.mark
     };
+
+    //halp fanctions
+   
 }
