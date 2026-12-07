@@ -1,7 +1,7 @@
 ﻿namespace Dal;
 
 public class DalExceptions: Exception
-        {
+{
     public DalExceptions(string message) : base(message) { }
 
 }
