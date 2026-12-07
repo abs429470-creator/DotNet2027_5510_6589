@@ -8,6 +8,7 @@ namespace DO;
 
 public record Students
 (
+    int studentCode,
     int studentId ,
     string? studentName,
     int testId ,

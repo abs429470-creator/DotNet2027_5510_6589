@@ -13,45 +13,45 @@ internal class StudentsImplementation : IStudents
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Create",
-            $"Start: studentId={student.studentId}"
+            $"Start: studentId={student.studentId} - studentCode={student.studentCode}"
         );
 
-        var exists = DataSource.students.Any(s => s?.studentId == student.studentId);
+        var exists = DataSource.students.Any(s => s?.studentCode == student.studentCode);
         if (exists)
         {
             Tools.LogManager.Log(
                 MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
                 MethodBase.GetCurrentMethod()?.Name ?? "Create",
-                $"Error: studentId={student.studentId} already exists"
+                $"Error: studentId={student.studentCode} already exists"
             );
             throw new DalAlreadyExistsException();
         }
-
-        DataSource.students.Add(student);
+        var newStudent = student with { studentCode = GetStudentCode(student) };
+        DataSource.students.Add(newStudent);
 
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Create",
-            $"End: created studentId={student.studentId}"
+            $"End: created studentId={student.studentId} - studentCode={student.studentCode}"
         );
 
-        return student.studentId;
+        return newStudent.studentCode;
     }
 
-    public Students? Read(int studentId)
+    public Students? Read(int studentCode)
     {
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Read",
-            $"Start: studentId={studentId}"
+            $"Start: studentCode={studentCode}"
         );
 
-        var student = DataSource.students.FirstOrDefault(s => s?.studentId == studentId);
+        var student = DataSource.students.FirstOrDefault(s => s?.studentCode == studentCode);
 
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Read",
-            $"End: read executed for studentId={studentId}"
+            $"End: read executed for studentCode={studentCode}"
         );
 
         return student;
@@ -103,10 +103,10 @@ internal class StudentsImplementation : IStudents
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Update",
-            $"Start: studentId={student.studentId}"
+            $"Start: studentId={student.studentId} - studentCode={student.studentCode}"
         );
 
-        var updatedStudent = DataSource.students.FirstOrDefault(s => s?.studentId == student.studentId);
+        var updatedStudent = DataSource.students.FirstOrDefault(s => s?.studentCode == student.studentCode);
         if (updatedStudent != null)
         {
             DataSource.students.Remove(updatedStudent);
@@ -115,7 +115,7 @@ internal class StudentsImplementation : IStudents
             Tools.LogManager.Log(
                 MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
                 MethodBase.GetCurrentMethod()?.Name ?? "Update",
-                $"End: successfully updated studentId={student.studentId}"
+                $"End: successfully updated studentId={student.studentId} - studentCode={student.studentCode}"
             );
         }
         else
@@ -123,28 +123,28 @@ internal class StudentsImplementation : IStudents
             Tools.LogManager.Log(
                 MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
                 MethodBase.GetCurrentMethod()?.Name ?? "Update",
-                $"Error: studentId={student.studentId} does not exist"
+                $"Error: studentId={student.studentCode} does not exist"
             );
             throw new DalDoesNotExistException();
         }
     }
 
-    public void Delete(int studentId)
+    public void Delete(int studentCode)
     {
         Tools.LogManager.Log(
             MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
             MethodBase.GetCurrentMethod()?.Name ?? "Delete",
-            $"Start: studentId={studentId}"
+            $"Start: studentCode={studentCode}"
         );
 
-        var student = DataSource.students.FirstOrDefault(s => s?.studentId == studentId);
+        var student = DataSource.students.FirstOrDefault(s => s?.studentCode == studentCode);
         if (student != null)
         {
             DataSource.students.Remove(student);
             Tools.LogManager.Log(
                 MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
                 MethodBase.GetCurrentMethod()?.Name ?? "Delete",
-                $"End: successfully deleted studentId={studentId}"
+                $"End: successfully deleted studentCode={studentCode}"
             );
         }
         else
@@ -152,9 +152,14 @@ internal class StudentsImplementation : IStudents
             Tools.LogManager.Log(
                 MethodBase.GetCurrentMethod()?.DeclaringType?.FullName ?? "DalList",
                 MethodBase.GetCurrentMethod()?.Name ?? "Delete",
-                $"Error: studentId={studentId} does not exist"
+                $"Error: studentCode={studentCode} does not exist"
             );
             throw new DalDoesNotExistException();
         }
+    }
+
+    public int GetStudentCode(Students student)
+    {
+        return student.studentId+student.testId;
     }
 }
