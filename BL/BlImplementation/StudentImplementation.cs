@@ -119,6 +119,10 @@ internal class StudentImplementation : BlApi.IStudent
         {
             throw new BO.BlDoesNotExistException($"Failed to get tests for student {studentId}", ex);
         }
+        catch (Exception ex)
+        {
+            throw new BO.BlException($"Failed to get tests for student {studentId}", ex);
+        }
     }
 
     public List<BO.Question> StartTest(BO.Student student)
