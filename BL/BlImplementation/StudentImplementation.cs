@@ -174,7 +174,7 @@ internal class StudentImplementation : BlApi.IStudent
                 .Where(q => q is not null)
                 .Cast<DO.Question>()
                 .ToList();
-
+         
             // ספירת תשובות נכונות: isCorect מכיל את ה-answerId של התשובה הנכונה
             int correctCount = student.questionExaminees
                 .Count(qe =>
@@ -201,7 +201,8 @@ internal class StudentImplementation : BlApi.IStudent
                 .ForEach(doQe => _dal.questionExaminee.Create(doQe));
 
             // עדכון הציון ב-Students
-            DO.Students? doStudent = _dal.student.Read(student.studentId);
+            int studentCode = student.studentId + student.testId;
+            DO.Students? doStudent = _dal.student.Read(studentCode);
             if (doStudent is not null)
                 _dal.student.Update(doStudent with { mark = mark });
         }
@@ -214,6 +215,7 @@ internal class StudentImplementation : BlApi.IStudent
         catch (Dal.DalExceptions ex)
         {
             throw new BO.BlException($"Error checking test for student {student.studentId}", ex);
+
         }
     }
 }
